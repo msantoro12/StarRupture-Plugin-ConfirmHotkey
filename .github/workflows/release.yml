@@ -217,5 +217,6 @@ jobs:
           # an older modloader won't be pushed an incompatible DLL — they keep
           # the version they have (v0.4.0 for interface 26–31).
           gh release create $tag @assets `
+            --target ${{ github.sha }} `
             --title "ConfirmHotkey Plugin $tag" `
             --generate-notes
