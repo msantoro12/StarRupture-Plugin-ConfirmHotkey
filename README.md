@@ -25,7 +25,7 @@ Both widgets inherit from the game's generic confirm-action base class `SDK::UCr
 3. Launch the game once — `ModLoader\Plugins\config\ConfirmHotkey.ini` is generated with defaults.
 4. Edit the INI if you want a different key.
 
-> **Requires [StarRupture-ModLoader](https://github.com/AlienXAXS/StarRupture-ModLoader) v1.23.0 or newer** (plugin interface **v75**). It is built for StarRupture **Hotfix 0.3.5** (game build CL 127004), and it also runs on the other game builds the ModLoader's version map covers (see *Game updates* below). Older ModLoaders will refuse this build: on `v1.22.x`, install the previous release, [v2.4.0](https://github.com/NasserHabib/StarRupture-Plugin-ConfirmHotkey/releases/tag/v2.4.0). If you are still on game build CL 126119, install [v2.3.0](https://github.com/NasserHabib/StarRupture-Plugin-ConfirmHotkey/releases/tag/v2.3.0) instead; it needs ModLoader v1.21.2 or newer.
+> **Requires [StarRupture-ModLoader](https://github.com/AlienXAXS/StarRupture-ModLoader) v1.23.0 or newer** (plugin interface **v75**). It is built for StarRupture game build CL 131596, and it also runs on the other game builds the ModLoader's version map covers (see *Game updates* below). Older ModLoaders will refuse this build: on `v1.22.x`, install the previous release, [v2.4.0](https://github.com/NasserHabib/StarRupture-Plugin-ConfirmHotkey/releases/tag/v2.4.0). If you are still on game build CL 126119, install [v2.3.0](https://github.com/NasserHabib/StarRupture-Plugin-ConfirmHotkey/releases/tag/v2.3.0) instead; it needs ModLoader v1.21.2 or newer.
 
 > **Game updates.** The two game values this plugin reads (`UCrUW_Analyzer::ClaimButton` and `UCrUW_ActionButton::OverlayButton`) are looked up by the ModLoader in the game build that is running, not taken from numbers built into the DLL. After a StarRupture update that moves them, the plugin keeps working with no new ConfirmHotkey release, as long as the ModLoader supports that game build. If the ModLoader cannot supply them for a build, the plugin does not act on it, rather than reading the wrong memory.
 
@@ -79,7 +79,7 @@ No low-level hooks, no pattern scanning — pure typed-hook consumer. The only g
 
 ## Building from source
 
-Requires Visual Studio 2022 with the v143 toolset and the [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK) v1.23.0 or newer (with the `StarRupture SDK` submodule initialized).
+Requires Visual Studio 2022 with the v143 toolset and the [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK) v1.28.0 or newer (with the `StarRupture SDK` submodule initialized).
 
 Open `ConfirmHotkey.sln` directly and build the `Client Release|x64` configuration. The standalone solution imports a local `Shared.props` whose SDK path defaults point at a sibling `..\StarRupture-Plugin-SDK\` checkout, so if you have the two repos side-by-side the build works with no extra setup. If your SDK lives elsewhere, override the paths on the MSBuild command line:
 
@@ -91,7 +91,7 @@ msbuild ConfirmHotkey.sln /p:Configuration="Client Release" /p:Platform=x64 ^
 
 Output: `build\Client Release\Plugins\ConfirmHotkey.dll`.
 
-`Shared.props` records the game build the Game SDK was generated for (CL 127004) so the DLL can tell the ModLoader which build it was compiled against. If you build against a Game SDK for another build, pass `/p:PluginGameBuiltCL=<CL>`.
+The build reads the game build number from the Game SDK's `build_cl.txt`, so the DLL tells the ModLoader which build it was compiled against.
 
 Only `Client Debug` and `Client Release` configurations exist — the plugin is client-only by design (`plugin.cpp` rejects non-client host binaries at init time).
 
